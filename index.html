@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIA — Bio-Acoustic & Botanical Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1714;
+      --bg-surface: #12241f;
+      --bg-card: #172e27;
+      --gold: #d6b26e;
+      --gold-light: #ebd29f;
+      --text-main: #f3f1ea;
+      --text-muted: #b5c0ba;
+      --border: rgba(214, 178, 110, 0.22);
+      --radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 88px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1rem;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 23, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+    }
+
+    .logo-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      display: block;
+      margin-top: -4px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b99148);
+      color: #0b1714;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(214, 178, 110, 0.25);
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(214, 178, 110, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 76px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(214, 178, 110, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(47, 115, 92, 0.22), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 590px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    /* Logo Story */
+    .logo-story-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .logo-showcase {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .logo-showcase svg {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+    }
+
+    .story-points {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .story-item {
+      background: var(--bg-surface);
+      border-left: 3px solid var(--gold);
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .story-item strong {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Menu */
+    .menu-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 34px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--gold);
+      color: #0b1714;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+    }
+
+    .dish-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .dish-title {
+      font-size: 1.45rem;
+      color: var(--text-main);
+    }
+
+    .dish-price {
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .dish-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .dish-meta {
+      font-size: 0.78rem;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    /* Capacity & Chef */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin: 34px 0 42px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .kpi-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-weight: 600;
+      margin-top: 6px;
+      font-size: 0.96rem;
+    }
+
+    .kpi-sub {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    .chef-box {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+    }
+
+    .chef-box img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    /* Exterior & Interior */
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+      margin-top: 32px;
+    }
+
+    .space-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .space-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .space-caption {
+      padding: 22px;
+    }
+
+    .space-caption h3 {
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .space-caption p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Video Section */
+    .video-frame {
+      margin-top: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070f0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-box video,
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .video-note {
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Contact / Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .contact-card h3 {
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .logo-story-grid,
+      .chef-box,
+      .spaces-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="logo-link">
+        <svg width="42" height="42" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Aetheria Logo">
+          <circle cx="60" cy="60" r="55" stroke="#d6b26e" stroke-width="2.5"/>
+          <path d="M22 66 C34 38, 46 88, 60 56 C74 24, 86 78, 98 48" stroke="#ebd29f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 22 C76 34, 80 54, 60 72 C40 54, 44 34, 60 22 Z" fill="rgba(214, 178, 110, 0.22)" stroke="#d6b26e" stroke-width="2"/>
+        </svg>
+        <div>
+          <span class="logo-title">AETHERIA</span>
+          <span class="logo-sub">Bio-Acoustic Dining</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#logo-story">Logo & Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#capacity">Capacity & Chef</a></li>
+          <li><a href="#spaces">Spaces</a></li>
+          <li><a href="#promo-video">Promo Film</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="service.html" class="btn btn-gold">Service App →</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="section-tag">Antalya • Konyaaltı Coastline</span>
+        <h1>Where Living Plants <span>Compose</span> Every Dish</h1>
+        <p>
+          AETHERIA is a bio-acoustic and botanical dining room where seasonal Aegean ingredients
+          meet live plant-signal soundscapes and frequency-tuned fermentation. Every seating is
+          designed to calm the senses and heighten flavor perception.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-gold">Explore Tasting Menu</a>
+          <a href="#promo-video" class="btn btn-outline">Watch Promo (Under 2 Min)</a>
+          <a href="service.html" class="btn btn-outline">Open Floor Management</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80" alt="Aetheria botanical fine dining table">
+        <div class="hero-badge">
+          <span>432 Hz & 528 Hz Acoustic Pairing</span>
+          <span>16 Tables • 48 Seats</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo & Story -->
+  <section id="logo-story">
+    <div class="container">
+      <span class="section-tag">Visual Identity</span>
+      <h2 class="section-title">The Logo & The Story Behind It</h2>
+      <p class="section-subtitle">
+        Our emblem pairs a harmonic sine wave with a Mediterranean olive leaf inside an unbroken circle.
+      </p>
+
+      <div class="logo-story-grid">
+        <div class="logo-showcase">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="55" stroke="#d6b26e" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="47" stroke="rgba(214, 178, 110, 0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+            <path d="M20 66 C33 36, 46 90, 60 56 C74 22, 87 78, 100 46" stroke="#ebd29f" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M60 20 C77 33, 81 55, 60 74 C39 55, 43 33, 60 20 Z" fill="rgba(214, 178, 110, 0.22)" stroke="#d6b26e" stroke-width="2.2"/>
+            <line x1="60" y1="26" x2="60" y2="70" stroke="#ebd29f" stroke-width="1.4" opacity="0.75"/>
+          </svg>
+          <h3 class="brand-font" style="font-size: 1.8rem; color: var(--gold-light);">AETHERIA EMBLEM</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
+            Harmonic Wave × Olive Leaf × Circular Balance
+          </p>
+        </div>
+
+        <div class="story-points">
+          <div class="story-item">
+            <strong>1. The Acoustic Wave (Frequency & Rhythm)</strong>
+            Inspired by bio-sensors attached to living herbs and ferns in our dining room, the wave represents
+            subtle electrical impulses translated into ambient sound—and the gentle vibrations used during
+            our slow vinegar and brine infusions.
+          </div>
+          <div class="story-item">
+            <strong>2. The Olive Leaf (Mediterranean Roots & Zero Waste)</strong>
+            Honoring Antalya’s ancient groves, the leaf stands for local sourcing, cold-pressed botanicals,
+            and upcycling every trim, peel, and stem into stocks, oils, and ferments.
+          </div>
+          <div class="story-item">
+            <strong>3. The Enclosing Circle (Guest Wellbeing)</strong>
+            The unbroken ring reflects a closed ecological loop and a calm sanctuary away from urban noise.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <div class="container">
+      <span class="section-tag">Seasonal & Acoustic Pairing</span>
+      <h2 class="section-title">Restaurant Menu</h2>
+      <p class="section-subtitle">
+        Crafted in small batches daily. Filter courses by category to explore flavors and sound pairings.
+      </p>
+
+      <div class="menu-filters" id="menuFilters">
+        <button class="filter-btn active" data-category="all">All Courses</button>
+        <button class="filter-btn" data-category="starter">Starters</button>
+        <button class="filter-btn" data-category="main">Mains</button>
+        <button class="filter-btn" data-category="dessert">Desserts & Elixirs</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Dish 1 -->
+        <article class="dish-card" data-category="starter">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Echoes of the Aegean sea bass crudo">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3 class="dish-title">Echoes of the Aegean</h3>
+              <span class="dish-price">680 ₺</span>
+            </div>
+            <p class="dish-desc">
+              Wild Mediterranean sea bass cured under 432 Hz acoustic pulse, yuzu kosho gel, roasted nori dust,
+              and crisp tapioca coral.
+            </p>
+            <div class="dish-meta">Pairing: Coastal Wind Flute • Low-Sodium Umami</div>
+          </div>
+        </article>
+
+        <!-- Dish 2 -->
+        <article class="dish-card" data-category="starter">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Chlorophyll Resonance roasted artichoke and herbs">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3 class="dish-title">Chlorophyll Resonance</h3>
+              <span class="dish-price">540 ₺</span>
+            </div>
+            <p class="dish-desc">
+              Warm roasted globe artichoke mousse, wild fennel oil, sorrel emulsion, and savory black olive
+              mineral "soil."
+            </p>
+            <div class="dish-meta">Pairing: Fern Synth Pad • Plant-Forward</div>
+          </div>
+        </article>
+
+        <!-- Dish 3 -->
+        <article class="dish-card" data-category="main">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Sub-Bass Smoked Lamb">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3 class="dish-title">Sub-Bass Smoked Lamb</h3>
+              <span class="dish-price">1,150 ₺</span>
+            </div>
+            <p class="dish-desc">
+              18-hour slow-braised lamb shoulder glazed with black garlic and pomegranate reduction, smoked
+              parsnip purée, and cherrywood jus.
+            </p>
+            <div class="dish-meta">Pairing: Deep Cello & Sub-Bass • Signature Main</div>
+          </div>
+        </article>
+
+        <!-- Dish 4 -->
+        <article class="dish-card" data-category="main">
+          <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80" alt="Mycelium Symphony seared king oyster mushrooms">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3 class="dish-title">Mycelium Symphony</h3>
+              <span class="dish-price">890 ₺</span>
+            </div>
+            <p class="dish-desc">
+              Binchotan-seared king oyster mushroom steak, white truffle velouté, fermented gooseberry, and
+              crispy tuscan kale.
+            </p>
+            <div class="dish-meta">Pairing: Forest Rain Percussion • Vegetarian</div>
+          </div>
+        </article>
+
+        <!-- Dish 5 -->
+        <article class="dish-card" data-category="dessert">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Frequency 528Hz Saffron and Honey dessert">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3 class="dish-title">Frequency 528Hz: Saffron & Honey</h3>
+              <span class="dish-price">460 ₺</span>
+            </div>
+            <p class="dish-desc">
+              Delicate white chocolate dome over highland thyme-honey mousse, saffron gelato, and crushed
+              Gaziantep pistachio.
+            </p>
+            <div class="dish-meta">Pairing: 528 Hz Chimes (Headset) • Low Added Sugar</div>
+          </div>
+        </article>
+
+        <!-- Dish 6 -->
+        <article class="dish-card" data-category="dessert">
+          <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80" alt="Botanical Pulse Elixir botanical drink">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3 class="dish-title">Botanical Pulse Elixir</h3>
+              <span class="dish-price">320 ₺</span>
+            </div>
+            <p class="dish-desc">
+              Zero-proof botanical distillate of rosemary, bergamot, garden cucumber, and crisp mineral tonic
+              balanced to your pace.
+            </p>
+            <div class="dish-meta">Pairing: Calm Breath Tempo • Alcohol-Free</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capacity & Chef -->
+  <section id="capacity">
+    <div class="container">
+      <span class="section-tag">Operations & Leadership</span>
+      <h2 class="section-title">Restaurant Capacity & Team</h2>
+      <p class="section-subtitle">
+        Designed for unhurried acoustics and attentive service across an intimate floor plan.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-value">16 Tables</div>
+          <div class="kpi-label">48 Total Seats</div>
+          <div class="kpi-sub">8 tables for 2 • 6 tables for 4 • 2 chef tables (up to 6)</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-value">18 Staff</div>
+          <div class="kpi-label">Total Team Members</div>
+          <div class="kpi-sub">11 per active shift (4 floor servers, 1 sound sommelier, kitchen & host)</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-value">340 m²</div>
+          <div class="kpi-label">Total Floor Area</div>
+          <div class="kpi-sub">210 m² botanical dining hall • 85 m² open kitchen • 45 m² fermentation lab</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-value">~118 / day</div>
+          <div class="kpi-label">Daily Customer Turnover</div>
+          <div class="kpi-sub">Avg. 2.4 table turns/day across lunch & two evening seatings</div>
+        </div>
+      </div>
+
+      <div class="chef-box">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="Chef and Founder Emirhan Kaya">
+        <div>
+          <span class="section-tag">Chef & Owner</span>
+          <h3 class="brand-font" style="font-size: 2rem; color: var(--gold-light); margin-bottom: 10px;">
+            Emirhan Kaya
+          </h3>
+          <p style="color: var(--text-muted); margin-bottom: 12px;">
+            Trained in gastronomy and food science across Lyon and Istanbul, Emirhan founded AETHERIA to explore
+            cross-modal sensory dining—how ambient soundscapes and botanical aromatics enhance natural umami,
+            acidity, and sweetness without heavy excess.
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            <strong>Philosophy:</strong> Respect the harvest, measure every detail from kitchen prep to table
+            turnover, and make every guest feel restored.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exterior & Interior -->
+  <section id="spaces">
+    <div class="container">
+      <span class="section-tag">Architecture & Atmosphere</span>
+      <h2 class="section-title">Outside & Inside AETHERIA</h2>
+      <p class="section-subtitle">
+        A glass-and-timber coastal pavilion surrounded by Mediterranean greenery inside and out.
+      </p>
+
+      <div class="spaces-grid">
+        <div class="space-card">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Aetheria restaurant exterior and evening entrance">
+          <div class="space-caption">
+            <h3>Outside — Coastal Botanical Pavilion</h3>
+            <p>
+              Warm architectural lighting, slatted timber louvers, and native olive, lavender, and cypress planters
+              along the Konyaaltı promenade.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-card">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="Aetheria restaurant interior dining room">
+          <div class="space-caption">
+            <h3>Inside — Acoustic Greenhouse Dining Room</h3>
+            <p>
+              Acoustic ceiling baffles, lush indoor plant walls with bio-sensors, and spaced tables crafted for
+              clear conversation and layered sound.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotional Video (Max 2 Mins) -->
+  <section id="promo-video">
+    <div class="container">
+      <span class="section-tag">Promotional Film • Max 2 Minutes (01:30)</span>
+      <h2 class="section-title">Experience AETHERIA in 90 Seconds</h2>
+      <p class="section-subtitle">
+        A short promotional showcase of our kitchen craft, plant-inspired acoustics, and coastal dining room.
+      </p>
+
+      <div class="video-frame">
+        <div class="video-box" id="videoContainer">
+          <!--
+            HOW TO ADD YOUR OWN PROMO VIDEO (<= 2 minutes):
+            Option A (Local MP4 file in repo):
+            <video controls preload="metadata" poster="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80">
+              <source src="promo.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+
+            Option B (YouTube / Vimeo embed):
+            <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Aetheria Promo Video" allowfullscreen></iframe>
+          -->
+          <video controls preload="metadata" poster="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-fine-dining-restaurant-table-setting-43066-large.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <p class="video-note">
+          Tip: Replace the <code>&lt;source&gt;</code> URL with your own edited promotional video (up to 2:00 / 120 seconds) before final submission.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Location -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-tag">Visit Us</span>
+      <h2 class="section-title">Location & Contact Details</h2>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Location & Hours</h3>
+          <p><strong>Address:</strong> Konyaaltı Sahil Yaşam Parkı, No. 14, 07070 Konyaaltı / Antalya, Türkiye</p>
+          <p><strong>Opening Hours:</strong> Tue–Sun, 12:30 – 23:30 (Closed Mondays for fermentation & acoustic tuning)</p>
+          <p><strong>Parking & Access:</strong> Valet drop-off at main gate & step-free ramp access across all 340 m².</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Direct Contact & Staff Portal</h3>
+          <p><strong>Phone:</strong> +90 (242) 555-0194</p>
+          <p><strong>Email:</strong> hello@aetheria-dining.com</p>
+          <p><strong>Instagram:</strong> @aetheria.antalya</p>
+          <div style="margin-top: 16px;">
+            <a href="service.html" class="btn btn-gold">Launch Service Management App →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 AETHERIA — Bio-Acoustic & Botanical Dining. Created for Gastronomy & Service Management Project.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Menu Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const dishCards = document.querySelectorAll('.dish-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const category = btn.dataset.category;
+        dishCards.forEach((card) => {
+          const matches = category === 'all' || card.dataset.category === category;
+          card.style.display = matches ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
