@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIA — Service & Floor Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a1411;
+      --panel: #11221d;
+      --card: #172c26;
+      --card-hover: #1d372f;
+      --gold: #d6b26e;
+      --gold-soft: rgba(214, 178, 110, 0.16);
+      --text: #f3f1ea;
+      --muted: #a7b5ae;
+      --border: rgba(214, 178, 110, 0.2);
+      --free: #2fb37c;
+      --free-bg: rgba(47, 179, 124, 0.14);
+      --occ: #e09f3e;
+      --occ-bg: rgba(224, 159, 62, 0.16);
+      --bill: #e05a47;
+      --bill-bg: rgba(224, 90, 71, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1360px, 95%);
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    header {
+      background: rgba(10, 20, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--free);
+    }
+
+    .dot.cloud {
+      background: #4ea8de;
+    }
+
+    .btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0a1411;
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #e2c282;
+    }
+
+    .btn-success {
+      background: var(--free);
+      color: #07140e;
+      border-color: var(--free);
+    }
+
+    .btn-warn {
+      background: var(--occ);
+      color: #161004;
+      border-color: var(--occ);
+    }
+
+    .btn-danger {
+      background: rgba(224, 90, 71, 0.18);
+      color: #ff9b8c;
+      border-color: rgba(224, 90, 71, 0.45);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    .stat-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 1.55rem;
+      color: var(--gold);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+
+    /* Tables Grid */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .table-tile {
+      background: var(--card);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      position: relative;
+    }
+
+    .table-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .table-tile.selected {
+      box-shadow: 0 0 0 2px var(--gold);
+      border-color: var(--gold);
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .table-code {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge.free {
+      background: var(--free-bg);
+      color: var(--free);
+    }
+
+    .badge.occupied {
+      background: var(--occ-bg);
+      color: var(--occ);
+    }
+
+    .badge.bill {
+      background: var(--bill-bg);
+      color: #ff8b7a;
+    }
+
+    .tile-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tile-total {
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.92rem;
+    }
+
+    /* Order & Table Inspector */
+    .inspector-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
+    .menu-picker {
+      display: grid;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      padding-right: 4px;
+    }
+
+    .menu-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 9px 12px;
+      border-radius: 10px;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .order-list {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      min-height: 90px;
+    }
+
+    .order-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.85rem;
+      gap: 8px;
+    }
+
+    .order-line:last-child {
+      border-bottom: 0;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Sections: Staff, Turnover Log & Cloud Sync */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .staff-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+    }
+
+    .log-entry {
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cloud-box {
+      display: grid;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .cloud-box p {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand-wrap">
+        <div>
+          <div class="brand-title">AETHERIA • FLOOR OS</div>
+          <div class="brand-sub">Service Area, Table Turnover & Order Control</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="sync-pill" id="syncStatus">
+          <span class="dot" id="syncDot"></span>
+          <span id="syncText">Local Storage Active</span>
+        </div>
+        <button class="btn btn-sm" id="resetDemoBtn">Reset Demo Shift</button>
+        <a href="index.html" class="btn btn-gold btn-sm">← Restaurant Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Statistics -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-label">Tables Status</div>
+        <div class="stat-val" id="statTables">0 / 16</div>
+        <div class="stat-hint" id="statGuests">0 active guests in hall</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Completed Turns Today</div>
+        <div class="stat-val" id="statTurns">0</div>
+        <div class="stat-hint" id="statTurnoverRate">Turnover: 0.00x (Target ~2.4x)</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Closed Revenue</div>
+        <div class="stat-val" id="statRevenue">0 ₺</div>
+        <div class="stat-hint" id="statAvgCheck">Avg. closed check: 0 ₺</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Open Tables Value</div>
+        <div class="stat-val" id="statOpenValue">0 ₺</div>
+        <div class="stat-hint">Active + bill-requested checks</div>
+      </div>
+    </section>
+
+    <!-- Floor Map + Order Inspector -->
+    <section class="workspace">
+      <!-- Floor Plan -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Service Floor (16 Tables • 48 Seats)</h2>
+          <div class="filter-row">
+            <select id="statusFilter">
+              <option value="all">All Tables</option>
+              <option value="free">Free</option>
+              <option value="occupied">Occupied</option>
+              <option value="bill">Bill Requested</option>
+            </select>
+            <select id="serverFilter">
+              <option value="all">All Servers</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tables-grid" id="tablesGrid"></div>
+      </div>
+
+      <!-- Selected Table & Order Builder -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" id="inspectorTitle">Table T01</h2>
+          <span class="badge free" id="inspectorBadge">Free</span>
+        </div>
+
+        <div class="inspector-meta">
+          <div>
+            <label style="display:block; color:var(--muted); font-size:0.75rem;">Assigned Server</label>
+            <select id="tableServerSelect" style="width:100%; margin-top:4px;"></select>
+          </div>
+          <div>
+            <label style="display:block; color:var(--muted); font-size:0.75rem;">Guests Seated</label>
+            <input type="number" id="tableGuestsInput" min="0" max="8" value="0" style="width:100%; margin-top:4px;" />
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px; font-weight:600;">
+          Add Dishes to Order
+        </div>
+        <div class="menu-picker" id="menuPicker"></div>
+
+        <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px; font-weight:600;">
+          Current Table Order (<span id="orderTotalLabel">0 ₺</span>)
+        </div>
+        <div class="order-list" id="orderList"></div>
+
+        <div class="action-bar">
+          <button class="btn btn-gold" id="saveOrderBtn">Seat / Update Order</button>
+          <button class="btn btn-warn" id="requestBillBtn">Request Bill</button>
+          <button class="btn btn-success" id="closeTableBtn">Close & Record Turn</button>
+          <button class="btn btn-danger" id="clearTableBtn">Clear / Free</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staff, Turnover Log & Cloud Storage -->
+    <section class="bottom-grid">
+      <!-- Service Area Staff -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Service Area Staff</h3>
+        </div>
+        <div id="staffList"></div>
+      </div>
+
+      <!-- Turnover & Closed Checks Log -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Table Turnover & Settlement Log</h3>
+        </div>
+        <div class="log-list" id="turnoverLog"></div>
+      </div>
+
+      <!-- Advanced Task: Firebase / Google Sheets Cloud Sync -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Cloud Database (Firebase / Sheets)</h3>
+        </div>
+        <div class="cloud-box">
+          <p>
+            Optional cloud persistence: paste a <strong>Firebase Realtime Database</strong> root URL
+            (e.g. <code>https://your-project-default-rtdb.firebaseio.com/aetheria.json</code>) or a
+            <strong>Google Apps Script</strong> Web App URL to sync state remotely.
+          </p>
+          <input type="text" id="cloudUrlInput" placeholder="https://...firebaseio.com/aetheria.json" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-gold" id="saveCloudBtn">Save & Push Now</button>
+            <button class="btn btn-sm" id="pullCloudBtn">Pull Cloud Data</button>
+          </div>
+          <div id="cloudFeedback" style="font-size:0.78rem; color:var(--gold);"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MENU_ITEMS = [
+      { id: 'd1', name: 'Echoes of the Aegean', price: 680 },
+      { id: 'd2', name: 'Chlorophyll Resonance', price: 540 },
+      { id: 'd3', name: 'Sub-Bass Smoked Lamb', price: 1150 },
+      { id: 'd4', name: 'Mycelium Symphony', price: 890 },
+      { id: 'd5', name: 'Frequency 528Hz Dessert', price: 460 },
+      { id: 'd6', name: 'Botanical Pulse Elixir', price: 320 }
+    ];
+
+    const STAFF = [
+      { id: 's1', name: 'Deniz Yılmaz', role: 'Lead Floor Server' },
+      { id: 's2', name: 'Elif Demir', role: 'Bio-Acoustic Sommelier' },
+      { id: 's3', name: 'Mert Arslan', role: 'Service Server' },
+      { id: 's4', name: 'Zeynep Koç', role: 'Service Server' }
+    ];
+
+    const STORAGE_KEY = 'aetheria_floor_state_v1';
+    const CLOUD_URL_KEY = 'aetheria_cloud_endpoint_v1';
+
+    function createInitialState() {
+      const tables = Array.from({ length: 16 }, (_, idx) => {
+        const num = idx + 1;
+        const code = `T${String(num).padStart(2, '0')}`;
+        const seats = num <= 8 ? 2 : num <= 14 ? 4 : 6;
+        const serverId = STAFF[idx % STAFF.length].id;
+
+        if (num === 2) {
+          return {
+            code, seats, serverId, status: 'occupied', guests: 2,
+            items: [{ id: 'd1', qty: 2 }, { id: 'd6', qty: 2 }],
+            seatedAt: new Date(Date.now() - 35 * 60000).toISOString()
+          };
+        }
+        if (num === 5) {
+          return {
+            code, seats, serverId, status: 'bill', guests: 2,
+            items: [{ id: 'd3', qty: 2 }, { id: 'd5', qty: 2 }],
+            seatedAt: new Date(Date.now() - 75 * 60000).toISOString()
+          };
+        }
+        if (num === 10) {
+          return {
+            code, seats, serverId, status: 'occupied', guests: 4,
+            items: [{ id: 'd2', qty: 2 }, { id: 'd4', qty: 2 }, { id: 'd3', qty: 2 }],
+            seatedAt: new Date(Date.now() - 25 * 60000).toISOString()
+          };
+        }
+
+        return {
+          code, seats, serverId, status: 'free', guests: 0, items: [], seatedAt: null
+        };
+      });
+
+      return {
+        tables,
+        completedTurns: 18,
+        closedRevenue: 34680,
+        closedChecksCount: 18,
+        logs: [
+          { time: '19:40', text: 'T03 closed by Deniz Yılmaz • 3 guests • 2,640 ₺' },
+          { time: '19:15', text: 'T09 closed by Mert Arslan • 4 guests • 4,520 ₺' },
+          { time: '18:50', text: 'T01 closed by Elif Demir • 2 guests • 1,780 ₺' }
+        ]
+      };
+    }
+
+    let state = loadLocalState();
+    let selectedTableCode = state.tables[0].code;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error(e);
+      }
+      return createInitialState();
+    }
+
+    async function saveState(pushCloud = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+
+      const cloudUrl = localStorage.getItem(CLOUD_URL_KEY);
+      if (pushCloud && cloudUrl) {
+        try {
+          await fetch(cloudUrl, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updatedAt: new Date().toISOString(), ...state })
+          });
+          setCloudFeedback('Synced to cloud at ' + new Date().toLocaleTimeString());
+        } catch (err) {
+          setCloudFeedback('Cloud push failed (check URL / CORS). Saved locally.');
+        }
+      }
+    }
+
+    function setCloudFeedback(msg) {
+      document.getElementById('cloudFeedback').textContent = msg;
+    }
+
+    function getDish(id) {
+      return MENU_ITEMS.find((m) => m.id === id);
+    }
+
+    function getStaff(id) {
+      return STAFF.find((s) => s.id === id) || STAFF[0];
+    }
+
+    function calcOrderTotal(items) {
+      return items.reduce((sum, item) => {
+        const dish = getDish(item.id);
+        return sum + (dish ? dish.price * item.qty : 0);
+      }, 0);
+    }
+
+    function getSelectedTable() {
+      return state.tables.find((t) => t.code === selectedTableCode) || state.tables[0];
+    }
+
+    function renderStats() {
+      const occupiedTables = state.tables.filter((t) => t.status !== 'free');
+      const activeGuests = occupiedTables.reduce((sum, t) => sum + (t.guests || 0), 0);
+      const openValue = occupiedTables.reduce((sum, t) => sum + calcOrderTotal(t.items), 0);
+      const turnoverRate = (state.completedTurns / state.tables.length).toFixed(2);
+      const avgCheck = state.closedChecksCount > 0
+        ? Math.round(state.closedRevenue / state.closedChecksCount)
+        : 0;
+
+      document.getElementById('statTables').textContent = `${occupiedTables.length} / ${state.tables.length}`;
+      document.getElementById('statGuests').textContent = `${activeGuests} active guests in hall`;
+      document.getElementById('statTurns').textContent = state.completedTurns;
+      document.getElementById('statTurnoverRate').textContent = `Turnover: ${turnoverRate}x (Target ~2.4x)`;
+      document.getElementById('statRevenue').textContent = `${state.closedRevenue.toLocaleString()} ₺`;
+      document.getElementById('statAvgCheck').textContent = `Avg. closed check: ${avgCheck.toLocaleString()} ₺`;
+      document.getElementById('statOpenValue').textContent = `${openValue.toLocaleString()} ₺`;
+    }
+
+    function renderTables() {
+      const statusFilter = document.getElementById('statusFilter').value;
+      const serverFilter = document.getElementById('serverFilter').value;
+      const grid = document.getElementById('tablesGrid');
+      grid.innerHTML = '';
+
+      state.tables
+        .filter((t) => (statusFilter === 'all' ? true : t.status === statusFilter))
+        .filter((t) => (serverFilter === 'all' ? true : t.serverId === serverFilter))
+        .forEach((t) => {
+          const total = calcOrderTotal(t.items);
+          const server = getStaff(t.serverId);
+          const tile = document.createElement('div');
+          tile.className = `table-tile ${t.code === selectedTableCode ? 'selected' : ''}`;
+          tile.innerHTML = `
+            <div class="tile-top">
+              <span class="table-code">${t.code} (${t.seats}p)</span>
+              <span class="badge ${t.status}">${t.status === 'bill' ? 'Bill' : t.status}</span>
+            </div>
+            <div class="tile-info">Server: ${server.name.split(' ')[0]}</div>
+            <div class="tile-info">Guests: ${t.guests} / ${t.seats}</div>
+            <div class="tile-total">${total > 0 ? total.toLocaleString() + ' ₺' : '—'}</div>
+          `;
+          tile.addEventListener('click', () => {
+            selectedTableCode = t.code;
+            renderAll();
+          });
+          grid.appendChild(tile);
+        });
+    }
+
+    function renderInspector() {
+      const t = getSelectedTable();
+      const total = calcOrderTotal(t.items);
+
+      document.getElementById('inspectorTitle').textContent = `Table ${t.code} (${t.seats} seats)`;
+      const badge = document.getElementById('inspectorBadge');
+      badge.className = `badge ${t.status}`;
+      badge.textContent = t.status === 'bill' ? 'Bill Requested' : t.status;
+
+      document.getElementById('tableServerSelect').value = t.serverId;
+      document.getElementById('tableGuestsInput').value = t.guests;
+      document.getElementById('orderTotalLabel').textContent = `${total.toLocaleString()} ₺`;
+
+      const list = document.getElementById('orderList');
+      if (!t.items.length) {
+        list.innerHTML = `<div style="color:var(--muted); font-size:0.82rem;">No items added to this table yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      t.items.forEach((item) => {
+        const dish = getDish(item.id);
+        if (!dish) return;
+        const row = document.createElement('div');
+        row.className = 'order-line';
+        row.innerHTML = `
+          <div>
+            <strong>${dish.name}</strong>
+            <div style="font-size:0.75rem; color:var(--muted);">${(dish.price * item.qty).toLocaleString()} ₺</div>
+          </div>
+          <div class="qty-controls">
+            <button class="btn btn-sm" data-dec="${item.id}">-</button>
+            <span>${item.qty}</span>
+            <button class="btn btn-sm" data-inc="${item.id}">+</button>
+          </div>
+        `;
+        row.querySelector('[data-dec]').addEventListener('click', () => changeQty(item.id, -1));
+        row.querySelector('[data-inc]').addEventListener('click', () => changeQty(item.id, 1));
+        list.appendChild(row);
+      });
+    }
+
+    function renderMenuPicker() {
+      const picker = document.getElementById('menuPicker');
+      picker.innerHTML = '';
+      MENU_ITEMS.forEach((dish) => {
+        const div = document.createElement('div');
+        div.className = 'menu-item-row';
+        div.innerHTML = `
+          <div>
+            <strong>${dish.name}</strong>
+            <div style="font-size:0.76rem; color:var(--gold);">${dish.price.toLocaleString()} ₺</div>
+          </div>
+          <button class="btn btn-sm btn-gold">+ Add</button>
+        `;
+        div.querySelector('button').addEventListener('click', () => {
+          const t = getSelectedTable();
+          const existing = t.items.find((i) => i.id === dish.id);
+          if (existing) existing.qty += 1;
+          else t.items.push({ id: dish.id, qty: 1 });
+          if (t.status === 'free') {
+            t.status = 'occupied';
+            if (!t.guests) t.guests = Math.min(2, t.seats);
+            t.seatedAt = new Date().toISOString();
+          }
+          saveState();
+        });
+        picker.appendChild(div);
+      });
+    }
+
+    function renderStaff() {
+      const container = document.getElementById('staffList');
+      container.innerHTML = '';
+      STAFF.forEach((s) => {
+        const assignedTables = state.tables.filter((t) => t.serverId === s.id);
+        const activeCount = assignedTables.filter((t) => t.status !== 'free').length;
+        const card = document.createElement('div');
+        card.className = 'staff-card';
+        card.innerHTML = `
+          <div>
+            <strong>${s.name}</strong>
+            <div style="font-size:0.75rem; color:var(--muted);">${s.role}</div>
+          </div>
+          <div style="text-align:right; font-size:0.78rem; color:var(--gold);">
+            ${activeCount} active / ${assignedTables.length} tables
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderLogs() {
+      const logEl = document.getElementById('turnoverLog');
+      logEl.innerHTML = '';
+      state.logs.slice(0, 12).forEach((entry) => {
+        const row = document.createElement('div');
+        row.className = 'log-entry';
+        row.innerHTML = `<span>${entry.text}</span><span style="color:var(--muted);">${entry.time}</span>`;
+        logEl.appendChild(row);
+      });
+    }
+
+    function changeQty(dishId, delta) {
+      const t = getSelectedTable();
+      const item = t.items.find((i) => i.id === dishId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        t.items = t.items.filter((i) => i.id !== dishId);
+      }
+      saveState();
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTables();
+      renderInspector();
+      renderStaff();
+      renderLogs();
+    }
+
+    // Populate selects
+    const serverFilterEl = document.getElementById('serverFilter');
+    const tableServerSelectEl = document.getElementById('tableServerSelect');
+    STAFF.forEach((s) => {
+      serverFilterEl.innerHTML += `<option value="${s.id}">${s.name}</option>`;
+      tableServerSelectEl.innerHTML += `<option value="${s.id}">${s.name}</option>`;
+    });
+
+    renderMenuPicker();
+
+    // Event listeners
+    document.getElementById('statusFilter').addEventListener('change', renderTables);
+    document.getElementById('serverFilter').addEventListener('change', renderTables);
+
+    document.getElementById('tableServerSelect').addEventListener('change', (e) => {
+      getSelectedTable().serverId = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('tableGuestsInput').addEventListener('change', (e) => {
+      const t = getSelectedTable();
+      const val = Math.max(0, Math.min(8, Number(e.target.value) || 0));
+      t.guests = val;
+      if (val > 0 && t.status === 'free') {
+        t.status = 'occupied';
+        t.seatedAt = new Date().toISOString();
+      }
+      saveState();
+    });
+
+    document.getElementById('saveOrderBtn').addEventListener('click', () => {
+      const t = getSelectedTable();
+      const guests = Math.max(1, Number(document.getElementById('tableGuestsInput').value) || 2);
+      t.guests = guests;
+      t.status = 'occupied';
+      if (!t.seatedAt) t.seatedAt = new Date().toISOString();
+      saveState();
+    });
+
+    document.getElementById('requestBillBtn').addEventListener('click', () => {
+      const t = getSelectedTable();
+      if (!t.items.length) return;
+      t.status = 'bill';
+      saveState();
+    });
+
+    document.getElementById('closeTableBtn').addEventListener('click', () => {
+      const t = getSelectedTable();
+      const total = calcOrderTotal(t.items);
+      const server = getStaff(t.serverId);
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      state.completedTurns += 1;
+      state.closedRevenue += total;
+      state.closedChecksCount += 1;
+      state.logs.unshift({
+        time: nowTime,
+        text: `${t.code} closed by ${server.name} • ${t.guests || 1} guests • ${total.toLocaleString()} ₺`
+      });
+
+      t.status = 'free';
+      t.guests = 0;
+      t.items = [];
+      t.seatedAt = null;
+      saveState();
+    });
+
+    document.getElementById('clearTableBtn').addEventListener('click', () => {
+      const t = getSelectedTable();
+      t.status = 'free';
+      t.guests = 0;
+      t.items = [];
+      t.seatedAt = null;
+      saveState();
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state = createInitialState();
+      selectedTableCode = state.tables[0].code;
+      saveState();
+    });
+
+    // Cloud Sync controls
+    const savedCloudUrl = localStorage.getItem(CLOUD_URL_KEY) || '';
+    document.getElementById('cloudUrlInput').value = savedCloudUrl;
+    if (savedCloudUrl) {
+      document.getElementById('syncDot').classList.add('cloud');
+      document.getElementById('syncText').textContent = 'Cloud Endpoint Configured';
+    }
+
+    document.getElementById('saveCloudBtn').addEventListener('click', async () => {
+      const url = document.getElementById('cloudUrlInput').value.trim();
+      if (!url) {
+        localStorage.removeItem(CLOUD_URL_KEY);
+        document.getElementById('syncDot').classList.remove('cloud');
+        document.getElementById('syncText').textContent = 'Local Storage Active';
+        setCloudFeedback('Cleared cloud URL. Using localStorage.');
+        return;
+      }
+      localStorage.setItem(CLOUD_URL_KEY, url);
+      document.getElementById('syncDot').classList.add('cloud');
+      document.getElementById('syncText').textContent = 'Cloud Endpoint Configured';
+      await saveState(true);
+    });
+
+    document.getElementById('pullCloudBtn').addEventListener('click', async () => {
+      const url = document.getElementById('cloudUrlInput').value.trim();
+      if (!url) {
+        setCloudFeedback('Enter a Firebase Realtime DB / Apps Script URL first.');
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && Array.isArray(data.tables)) {
+          state = {
+            tables: data.tables,
+            completedTurns: Number(data.completedTurns) || 0,
+            closedRevenue: Number(data.closedRevenue) || 0,
+            closedChecksCount: Number(data.closedChecksCount) || 0,
+            logs: Array.isArray(data.logs) ? data.logs : []
+          };
+          await saveState(false);
+          setCloudFeedback('Pulled latest state from cloud!');
+        } else {
+          setCloudFeedback('Connected, but no valid floor state found yet.');
+        }
+      } catch (err) {
+        setCloudFeedback('Could not pull from cloud URL.');
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
